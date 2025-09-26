@@ -1,4 +1,5 @@
 const path = require('path');
+const ESLintPlugin = require('eslint-webpack-plugin');
 
 const DEBUG = process.env.NODE_ENV !== 'production';
 const NAME = 'nipplejs';
@@ -8,28 +9,38 @@ module.exports = {
     entry: './src/index.js',
     mode: DEBUG ? 'development' : 'production',
     devServer:{
-        contentBase: __dirname,
-        publicPath: '/dist/',
+        static: {
+            directory: __dirname,
+        },
+        devMiddleware: {
+            publicPath: '/dist/',
+        },
         port: 9000,
     },
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: `${NAME}.js`,
-        library: NAME,
-        libraryExport: 'default',
-        libraryTarget: 'umd',
-        umdNamedDefine: true
+        library: {
+            name: NAME,
+            type: 'umd',
+            export: 'default',
+            umdNamedDefine: true
+        },
+        clean: true
     },
     module: {
         rules: [
             {
                 test: /\.js$/,
                 exclude: /node_modules/,
-                use: [
-                    'babel-loader',
-                    'eslint-loader'
-                ]
+                use: 'babel-loader'
             },
         ]
-    }
+    },
+    plugins: [
+        new ESLintPlugin({
+            extensions: ['js'],
+            exclude: 'node_modules'
+        })
+    ]
 };

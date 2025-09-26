@@ -38,16 +38,16 @@
     "copyGh": "node ./bin/copyToGhPages.js"
   },
   "devDependencies": {
-    "@babel/core": "7.5.5",
-    "@babel/preset-env": "7.5.5",
-    "babel-loader": "8.0.6",
-    "babel-plugin-add-module-exports": "1.0.2",
-    "conventional-changelog": "3.1.24",
-    "eslint": "5.10.0",
-    "eslint-loader": "2.2.1",
-    "markdown-toc": "1.2.0",
-    "webpack": "4.39.2",
-    "webpack-cli": "3.3.7",
-    "webpack-dev-server": "4.11.1"
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "babel-loader": "^9.1.0",
+    "babel-plugin-add-module-exports": "^1.0.4",
+    "conventional-changelog": "^5.1.0",
+    "eslint": "^8.50.0",
+    "eslint-webpack-plugin": "^4.0.1",
+    "markdown-toc": "^1.2.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0",
+    "webpack-dev-server": "^4.15.0"
   }
 }
